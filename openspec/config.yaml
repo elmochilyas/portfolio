@@ -1,20 +1,105 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+# =============================================================================
+# OpenSpec project source of truth — Ilyas El Moch portfolio
+# -----------------------------------------------------------------------------
+# This config.yaml is the CENTRAL ENTRY POINT for OpenSpec on this project.
+# It is the source of truth that every proposal, spec, design, and tasks
+# artifact MUST respect. OpenSpec injects `context` into all artifact
+# instructions and applies `rules` per artifact.
+#
+# Long-form guidance lives in docs/portfolio-source-of-truth.md (to stay within
+# the 50KB context limit and keep this file readable). READ THAT DOCUMENT
+# before creating any artifact.
+#
+# Workflow: one proposal at a time. No implementation before a proposal is
+# reviewed and approved. See docs/workflow.md.
+# =============================================================================
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+context: |
+  Project: Premium one-page backend developer portfolio for Ilyas El Moch.
+  Domain target: elmochilyas.xyz (Namecheap). Hosting: Vercel.
+
+  THIS CONFIG IS THE SOURCE OF TRUTH. For the full long-form guidance, read
+  docs/portfolio-source-of-truth.md before creating any artifact.
+
+  STACK (confirmed — do not change without an approved proposal):
+  - Next.js App Router + TypeScript
+  - Tailwind CSS
+  - shadcn/ui (Radix), Nova - Lucide / Geist preset
+  - Motion (planned, for purposeful UI animations only)
+  - React Three Fiber and GSAP are NOT allowed unless approved in a later proposal
+  - Do not install packages without an approved proposal
+
+  POSITIONING:
+  Ilyas El Moch is a backend Laravel/PHP developer. Focus: reliable systems,
+  APIs, dashboards, databases, validation, testing, AI-assisted workflows, and
+  specification-driven development.
+
+  CONTENT AUTHORITY (non-negotiable):
+  - The CV is a raw source only. Never rewrite or invent portfolio content from it.
+  - Approved content arrives later as controlled content packets.
+  - Missing facts MUST be marked TODO. No fake metrics, no exaggerated experience,
+    no fake employment/clients/results/seniority.
+  - No generic filler (e.g. "passionate developer who loves technology").
+
+  DESIGN AUTHORITY:
+  - Premium, clean, backend/system-inspired, dark editorial interface.
+  - Reference quality: Linear, Vercel, OpenAI, Stripe — inspired by, not copied.
+  - Avoid generic SaaS templates, cyberpunk, neon overload, random particles,
+    childish hover shakes, and fake "AI portfolio" visuals.
+  - Animations must have purpose and improve understanding.
+  - Mobile must be intentionally designed, not compressed desktop.
+
+  WORKFLOW:
+  - Spec-driven via OpenSpec. One proposal at a time.
+  - No implementation before the proposal is reviewed and approved.
+  - Do not create multiple proposals at once.
+  - This config.yaml is the source of truth; docs/portfolio-source-of-truth.md
+    holds the long-form guidance and is referenced from here.
+  - See docs/workflow.md for the step-by-step process.
+
+  PLANNED SECTIONS (context only — not a mandate to build now, no content yet):
+  1. Hero
+  2. Credibility / proof strip
+  3. About
+  4. Featured projects
+  5. Backend systems thinking
+  6. Skills
+  7. Development workflow
+  8. Contact
+
+  PROJECT CANDIDATES (context only — not confirmed content, do not invent details):
+  - LaraSkills
+  - Multi-Modal Evidence Review Agent / HackerRank Orchestrate
+  - TyebLiya
+  - Assistant Dépenses
+  - FootTech / Atlas Crowd Shield
+
+rules:
+  proposal:
+    - One proposal at a time. Never create multiple proposals in parallel.
+    - No implementation before the proposal is reviewed and approved.
+    - Do not invent facts, metrics, clients, employment, or seniority. Mark unknowns as TODO.
+    - The CV is a raw source only; do not derive portfolio copy from it inside a proposal.
+    - Reference docs/portfolio-source-of-truth.md for the full source of truth.
+    - State which planned section(s) or capability the proposal covers.
+    - Always include a Non-goals section.
+    - Do not propose React Three Fiber or GSAP; they require a separate approved proposal.
+    - Do not propose new packages without explicit approval in the proposal.
+  specs:
+    - Write requirements with SHALL/MUST. Every requirement needs at least one scenario.
+    - Scenarios MUST use exactly 4 hashtags (####) with WHEN/THEN format.
+    - Do not spec fake content or metrics; mark missing facts as TODO.
+    - Keep specs testable and backend/system-oriented where applicable.
+  design:
+    - Justify technical choices (why X over Y) and list alternatives considered.
+    - Respect the confirmed stack; no R3F/GSAP and no new packages unless approved in the proposal.
+    - Design for premium, clean, dark editorial quality; mobile must be intentionally designed.
+    - Animations must be purposeful (Motion only, planned).
+    - Include Non-goals and Open Questions sections.
+  tasks:
+    - Break tasks into small, verifiable checkboxes (- [ ] X.Y ...).
+    - Order tasks by dependency (what must be done first).
+    - No task may introduce fake content, unapproved packages, or R3F/GSAP.
+    - Include a verification task (lint/typecheck/build) where relevant.
